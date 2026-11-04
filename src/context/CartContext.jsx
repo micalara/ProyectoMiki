@@ -34,8 +34,8 @@ export const CartProvider = ({ children}) => {
 
     //Eliminar del carrito
     const removeItem = (id) => {
-        const updateCard = cart.filtrer((element) => element.id !== id);
-        setCart(updateCart);
+        const updateCard = cart.filter((element) => element.id !== id);
+        setCart(updateCard);
         alert("Producto eliminado!");
     };
 
@@ -50,7 +50,7 @@ export const CartProvider = ({ children}) => {
     };
 
     //Total a pagar
-    const getCartTotal = ()=> {
+    const getCartTotal = () => {
         return cart.reduce((acc, element) => acc + element.price, 0);
     };
 
@@ -67,6 +67,7 @@ export const CartProvider = ({ children}) => {
         clearCart, 
         removeItem, 
         getTotalItem, 
+        getCartTotal,
         checkout,
     };
 
