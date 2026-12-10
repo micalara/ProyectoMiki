@@ -1,4 +1,4 @@
-import { collection, doc, getDocs, getDoc } from "firebase/firestore";
+import { collection, doc, getDocs, getDoc, addDoc} from "firebase/firestore";
 import{ db } from "../firebase/config";
 
 const productsRef = collection(db, "products");
@@ -36,4 +36,14 @@ export const getProductById = async (id) => {
         throw error;
         
     }
-}
+};
+
+export const createProduct = async (productData) => {
+    try {
+        const docRef = await addDoc(productsRef, productData);
+        return docRef.id;
+    } catch (error) {
+        console.error("Error al crear el producto:", error);
+        throw error;
+    }
+};
