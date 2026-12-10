@@ -8,7 +8,7 @@ import { ItemListContainer } from "./components/ItemListContainer/ItemListContai
 import { ItemDetailContainer } from "./components/ItemDetailContainer/ItemDetailContainer";
 import { CartView } from "./components/Cart/CartView";
 import { Login } from "./components/Login/Login";
-import { ProductFormContainer } from "./components/adminComponents/ProductForm/ProductFormContainer";
+import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
 
 function App() {
     return (
@@ -29,7 +29,7 @@ function App() {
                         </ProtectedRoute>
                     }
                 >
-                    <Route index element={<ProductFormContainer />} />
+                    <Route index element={<Dashboard />} />
                 </Route>
             </Routes>
         </AuthProvider>

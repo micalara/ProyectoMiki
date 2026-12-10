@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { validateProduct } from "../../../utils/validateProduct";
 import { uploadImageToImgbb } from "../../../services/uploadImage";
-import { createProduct } from "../../../services/productsService";
+import { createProduct, updateProduct } from "../../../services/productsService";
 import { ProductFormUI } from "./ProductFormUI";
 import { ProductSuccess } from "../ProductSuccess";
 import "./ProductFormContainer.css";
@@ -13,12 +13,31 @@ const initialState = {
     description: "",
 };
 
-export const ProductFormContainer = () => {
+export const ProductFormContainer = ({ productToEdit = null, onSaved, onCancel }) => {
     const [product, setProduct] = useState(initialState);
     const [file, setFile] = useState(null);
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
     const [createdProduct, setCreatedProduct] = useState(null);
+
+    const isEditing = Boolean(productToEdit);
+
+    useEffect(() => {
+        if (productToEdit) {
+            setProduct({
+                name: productToEdit.name || "",
+                price: productToEdit.price || "",
+                category: productToEdit.category || "",
+                description: productToEdit.description || "",
+            });
+            setFile(null);
+            setErrors({});
+        } else {
+            setProduct(initialState);
+            setFile(null);
+            setErrors({});
+        }
+    }, [productToEdit]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -28,7 +47,7 @@ export const ProductFormContainer = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        const validationErrors = validateProduct({ ...product, file }, true);
+        const validationErrors = validateProduct({ ...product, file }, !isEditing);
         if (Object.keys(validationErrors).length > 0) {
             setErrors(validationErrors);
             return;
@@ -38,9 +57,13 @@ export const ProductFormContainer = () => {
         setErrors({});
 
         try {
-            const imageUrl = await uploadImageToImgbb(file);
+            let imageUrl = productToEdit?.image || "";
 
-            const newProductData = {
+            if (file) {
+                imageUrl = await uploadImageToImgbb(file);
+            }
+
+            const productData = {
                 name: product.name.trim(),
                 price: Number(product.price),
                 category: product.category.trim().toLowerCase(),
@@ -48,8 +71,14 @@ export const ProductFormContainer = () => {
                 image: imageUrl,
             };
 
-            const id = await createProduct(newProductData);
-            setCreatedProduct({ id, ...newProductData });
+            if (isEditing) {
+                await updateProduct(productToEdit.id, productData);
+                if (onSaved) onSaved();
+            } else {
+                const id = await createProduct(productData);
+                setCreatedProduct({ id, ...productData });
+                if (onSaved) onSaved();
+            }
         } catch (error) {
             alert("Hubo un error al guardar el producto: " + error.message);
         } finally {
@@ -64,7 +93,7 @@ export const ProductFormContainer = () => {
         setCreatedProduct(null);
     };
 
-    if (createdProduct) {
+    if (!isEditing && createdProduct) {
         return <ProductSuccess product={createdProduct} onReset={handleReset} />;
     }
 
@@ -73,9 +102,11 @@ export const ProductFormContainer = () => {
             product={product}
             errors={errors}
             loading={loading}
+            isEditing={isEditing}
             onChange={handleChange}
             onFileChange={setFile}
             onSubmit={handleSubmit}
+            onCancel={onCancel}
         />
     );
 };

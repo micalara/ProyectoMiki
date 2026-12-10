@@ -2,13 +2,15 @@ export const ProductFormUI = ({
     product,
     errors,
     loading,
+    isEditing,
     onChange,
     onFileChange,
     onSubmit,
+    onCancel,
 }) => {
     return (
         <section className="product-form-section">
-            <h2>Agregar nuevo producto</h2>
+            <h2>{isEditing ? "Editar producto" : "Agregar nuevo producto"}</h2>
             <form className="product-form" onSubmit={onSubmit}>
                 <div className="form-group">
                     <label htmlFor="name">Nombre:</label>
@@ -65,7 +67,11 @@ export const ProductFormUI = ({
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="file">Imagen del producto:</label>
+                    <label htmlFor="file">
+                        {isEditing
+                            ? "Cambiar imagen (opcional, si no elegís se mantiene la actual):"
+                            : "Imagen del producto:"}
+                    </label>
                     <input
                         type="file"
                         id="file"
@@ -76,9 +82,27 @@ export const ProductFormUI = ({
                     {errors.file && <span className="error-text">{errors.file}</span>}
                 </div>
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Guardando producto..." : "Guardar producto"}
-                </button>
+                <div style={{ display: "flex", gap: "0.75rem", marginTop: "0.5rem" }}>
+                    <button type="submit" disabled={loading} style={{ flex: 1 }}>
+                        {loading
+                            ? "Guardando..."
+                            : isEditing
+                            ? "Guardar cambios"
+                            : "Guardar producto"}
+                    </button>
+                    {onCancel && (
+                        <button
+                            type="button"
+                            onClick={onCancel}
+                            style={{
+                                backgroundColor: "#e2e2e2",
+                                color: "#333",
+                            }}
+                        >
+                            Cancelar
+                        </button>
+                    )}
+                </div>
             </form>
         </section>
     );
