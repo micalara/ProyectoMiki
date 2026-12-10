@@ -84,3 +84,49 @@
     background-color: #fab1a0;
     color: #6b1400;
 }
+/* Efecto blur para React Toastify */
+.Toastify__toast {
+    background: rgba(255, 245, 249, 0.82) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(248, 165, 194, 0.6);
+    color: #4a152c !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 24px rgba(184, 50, 106, 0.15) !important;
+}
+
+.Toastify__progress-bar {
+    background: #b8326a !important;
+}
+
+/* Efecto blur y estilos para SweetAlert2 */
+.swal2-container.swal2-backdrop-show {
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    background: rgba(74, 21, 44, 0.25) !important;
+}
+
+.swal2-popup {
+    border-radius: 16px !important;
+    border: 1px solid #f3b8ce;
+}
+
+.swal-btn-confirm,
+.swal-btn-cancel {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 0.35rem;
+}
+
+.swal-btn-confirm {
+    background-color: #b8326a;
+    color: #fff;
+}
+
+.swal-btn-cancel {
+    background-color: #e2e2e2;
+    color: #333;
+}

@@ -9,10 +9,13 @@ import { ItemDetailContainer } from "./components/ItemDetailContainer/ItemDetail
 import { CartView } from "./components/Cart/CartView";
 import { Login } from "./components/Login/Login";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
     return (
         <AuthProvider>
+            <ToastContainer position="bottom-right" autoClose={2500} />
             <Routes>
                 <Route element={<PublicLayout />}>
                     <Route path="/" element={<ItemListContainer />} />

@@ -18,3 +18,197 @@ section > p {
     font-size: 1.5rem;
   }
 }
+
+/* Globo flotante estilo Glassmorphism (React Toastify) */
+.Toastify__toast {
+    background: rgba(255, 232, 242, 0.38) !important;
+    backdrop-filter: blur(22px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(138, 28, 74, 0.18) !important;
+    color: #3b0d20 !important;
+    font-weight: 600;
+    font-size: 0.95rem !important;
+}
+
+.Toastify__progress-bar {
+    background: linear-gradient(90deg, #f8a5c2, #b8326a) !important;
+}
+
+/* Fondo de pantalla 100% nítido y cuadro flotante Glassmorphism (SweetAlert2) */
+.swal2-container.swal2-backdrop-show {
+    background: rgba(45, 10, 25, 0.12) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.swal2-popup {
+    background: rgba(255, 235, 244, 0.42) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 36px rgba(138, 28, 74, 0.2) !important;
+    width: 24em !important;
+    padding: 1.6rem !important;
+}
+
+.swal2-title {
+    font-size: 1.25rem !important;
+    color: #3b0d20 !important;
+    font-weight: 700 !important;
+}
+
+.swal2-html-container {
+    font-size: 0.95rem !important;
+    color: #240713 !important;
+    font-weight: 500 !important;
+}
+
+.swal2-icon {
+    transform: scale(0.75);
+    margin: 0.4rem auto !important;
+}
+
+.swal-btn-confirm,
+.swal-btn-cancel {
+    padding: 0.55rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0.6rem 0.35rem 0;
+}
+
+.swal-btn-confirm {
+    background-color: #b8326a;
+    color: #fff;
+    border: none;
+}
+
+.swal-btn-cancel {
+    background-color: rgba(255, 255, 255, 0.55);
+    color: #3b0d20;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Barra superior en Detalle del producto */
+.detail-section {
+    width: 100%;
+    padding: 1.5rem 2.5rem;
+    box-sizing: border-box;
+}
+
+.detail-top-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    min-height: 2.5rem;
+}
+
+.btn-back {
+    position: absolute;
+    left: 0;
+    top: 1.8rem;
+    background-color: #fff0f5;
+    color: #b8326a;
+    border: 1px solid #f3b8ce;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #f8a5c2;
+    color: #4a152c;
+}
+
+.detail-heading {
+    margin: 0;
+    text-align: center;
+    font-size: 1.45rem;
+    color: #b8326a;
+}
+
+/* Botón Finalizar Compra en el carrito */
+.btn-checkout {
+    background-color: #b3275c;
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(216, 90, 138, 0.25);
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    margin-top: 0.75rem;
+}
+
+.btn-checkout:hover {
+    background-color: #b8326a;
+    transform: translateY(-1px);
+}
+
+/* Aire superior para el título de la página */
+.detail-heading {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Señalador flotante fijo a la derecha para el Total a pagar */
+.cart-summary {
+    position: fixed;
+    right: 0;
+    top: 165px;
+    z-index: 90;
+    padding: 1rem 1.35rem;
+    background: rgba(255, 240, 246, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid #f3b8ce;
+    border-right: none;
+    border-radius: 18px 0 0 18px;
+    box-shadow: -4px 6px 20px rgba(184, 50, 106, 0.14);
+    text-align: center;
+}
+
+.cart-total-label {
+    margin: 0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #8e1c4b;
+    font-weight: 700;
+}
+
+.cart-total-amount {
+    margin: 0.2rem 0 0.75rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #4a152c;
+}
+
+.cart-summary .btn-checkout {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.85rem;
+    margin-top: 0;
+}
+
+/* En celulares se acomoda abajo para no tapar las tarjetas */
+@media (max-width: 768px) {
+    .cart-summary {
+        position: static;
+        max-width: 280px;
+        margin: 1.5rem auto;
+        border-right: 1.5px solid #f3b8ce;
+        border-radius: 18px;
+    }
+}

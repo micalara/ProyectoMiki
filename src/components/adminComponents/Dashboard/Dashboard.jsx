@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import Swal from "sweetalert2";
+import { toast } from "react-toastify";
 import { getProducts, deleteProduct } from "../../../services/productsService";
 import { ProductFormContainer } from "../ProductForm/ProductFormContainer";
 import "./Dashboard.css";
@@ -15,7 +17,7 @@ export const Dashboard = () => {
             const data = await getProducts();
             setProducts(data);
         } catch (error) {
-            alert("Error al cargar productos: " + error.message);
+            toast.error("Error al cargar productos: " + error.message);
         } finally {
             setLoading(false);
         }
@@ -36,16 +38,36 @@ export const Dashboard = () => {
     };
 
     const handleDeleteClick = async (product) => {
-        const confirmDelete = window.confirm(
-            `¿Estás segura de que querés eliminar "${product.name}"?`
-        );
-        if (!confirmDelete) return;
+        const result = await Swal.fire({
+            title: `¿Eliminar "${product.name}"?`,
+            text: "Esta acción no se puede deshacer.",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Sí, eliminar",
+            cancelButtonText: "Cancelar",
+            customClass: {
+                confirmButton: "swal-btn-confirm",
+                cancelButton: "swal-btn-cancel",
+            },
+            buttonsStyling: false,
+        });
+
+        if (!result.isConfirmed) return;
 
         try {
             await deleteProduct(product.id);
             setProducts(products.filter((item) => item.id !== product.id));
+            toast.success(`"${product.name}" fue eliminado`);
         } catch (error) {
-            alert("No se pudo eliminar el producto: " + error.message);
+            Swal.fire({
+                title: "Error",
+                text: "No se pudo eliminar: " + error.message,
+                icon: "error",
+                customClass: {
+                    confirmButton: "swal-btn-confirm",
+                },
+                buttonsStyling: false,
+            });
         }
     };
 

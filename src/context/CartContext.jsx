@@ -1,5 +1,7 @@
 import { createContext, useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 
 const CartContext = createContext();
 
@@ -24,19 +26,19 @@ export const CartProvider = ({ children}) => {
     //Agregar al carrito
     const addItem = (item) => {
         if(isInCart(item)){
-            alert("El producto ya existe en el carrito");
+            toast.info("El producto ya existe en el carrito");
             return;
         }
 
         setCart([...cart, item]);
-        alert("Producto agregado al carrito!!");
+        toast.success("Producto agregado al carrito");
     };
 
     //Eliminar del carrito
     const removeItem = (id) => {
         const updateCard = cart.filter((element) => element.id !== id);
         setCart(updateCard);
-        alert("Producto eliminado!");
+        toast.info("Producto eliminado del carrito");
     };
 
     //Vaciar el carrito
@@ -55,8 +57,24 @@ export const CartProvider = ({ children}) => {
     };
 
     //Checkout
-    const checkout = () => {
-        alert("Su compra ha sido realizada!!!");
+    const checkout = async () => {
+        const result = await Swal.fire({
+            title: "¿Confirmar compra?",
+            text: `Total a pagar: $${getCartTotal()}`,
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Sí, comprar",
+            cancelButtonText: "Cancelar",
+            customClass: {
+                confirmButton: "swal-btn-confirm",
+                cancelButton: "swal-btn-cancel",
+            },
+            buttonsStyling: false,
+        });
+
+        if (!result.isConfirmed) return;
+
+        toast.success("Su compra ha sido realizada, gracias!!");
         clearCart();
         navigate("/");
     };

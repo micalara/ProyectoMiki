@@ -14,7 +14,7 @@ export const AdminLayout = () => {
                 backgroundColor: "#f8a5c2",
                 color: "#4a152c"
             }}>
-                <h2 style={{ margin: 0 }}>Panel Administrador - Mi-ki</h2>
+                <h2 style={{ margin: 0 }}>Panel Administrador · mi-ki</h2>
                 <nav style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
                     <Link to="/" style={{ color: "#4a152c", fontWeight: "600", textDecoration: "none" }}>
                         Ver tienda
